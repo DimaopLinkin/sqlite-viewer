@@ -5,6 +5,7 @@ import 'package:sqlite_viewer/data/db_source.dart';
 import 'package:sqlite_viewer/data/models.dart';
 import 'package:sqlite_viewer/data/sqlite_reader.dart';
 import 'package:sqlite_viewer/main.dart';
+import 'package:sqlite_viewer/ui/format.dart';
 import 'package:sqlite_viewer/ui/sql_console.dart';
 
 /// Runs the real reader on an in-memory database, on the test isolate.
@@ -116,6 +117,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// Switches the "Rows per page" dropdown of the open table from [from] to [to].
+  Future<void> setPageSize(WidgetTester tester, String from, String to) async {
+    await tester.tap(find.text(from));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(to).last);
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('opens a file, lists tables and shows the first page', (
     tester,
   ) async {
@@ -126,7 +135,9 @@ void main() {
     expect(find.text('230'), findsOneWidget); // row count in the sidebar
     expect(find.text('Rows: 230'), findsOneWidget);
     expect(find.text('uuid-1'), findsOneWidget);
-    expect(find.text('Page 1 / 3'), findsOneWidget);
+    // 10 000 rows per page by default: the whole table fits on one page.
+    expect(find.text('Page 1 / 1'), findsOneWidget);
+    expect(find.text(formatInt(10000)), findsOneWidget);
     expect(find.text('NULL'), findsNWidgets(2));
   });
 
@@ -145,6 +156,7 @@ void main() {
 
   testWidgets('column filter, sort and paging go through SQL', (tester) async {
     await openApp(tester);
+    await setPageSize(tester, formatInt(10000), '100');
 
     await tester.tap(find.byTooltip('Next page'));
     await tester.pumpAndSettle();
@@ -262,6 +274,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Move the first file to page 2, then open a second file.
+    await setPageSize(tester, formatInt(10000), '100');
     await tester.tap(find.byTooltip('Next page'));
     await tester.pumpAndSettle();
     expect(find.text('Page 2 / 3'), findsOneWidget);

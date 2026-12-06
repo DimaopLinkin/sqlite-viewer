@@ -31,6 +31,19 @@
 
   <title>SQLite Viewer</title>
   <link rel="manifest" href="manifest.json">
+
+  <!--
+    Flutter lets the browser handle a wheel/trackpad event that would not
+    scroll anything, e.g. a horizontal swipe while the table is already at
+    its left edge. Chrome then turns that overscroll into history navigation
+    ("swipe back") and leaves the app. Turning off overscroll on the root
+    stops the gesture; Flutter draws its own scrolling, so nothing else is lost.
+  -->
+  <style>
+    html, body {
+      overscroll-behavior: none;
+    }
+  </style>
 </head>
 <body>
   <!--

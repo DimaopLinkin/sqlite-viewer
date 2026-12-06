@@ -167,44 +167,39 @@ class _TableTile extends StatelessWidget {
     final countText = !countKnown
         ? '…'
         : (count == null ? '?' : formatCount(count!));
-    return Tooltip(
-      message: count == null
-          ? table.name
-          : '${table.name}\n${formatInt(count!)} rows',
-      child: Material(
-        color: selected ? colors.selection : Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          child: Container(
-            decoration: selected
-                ? BoxDecoration(border: Border.all(color: scheme.primary))
-                : null,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Row(
-              children: [
-                Icon(
-                  table.kind == TableKind.view
-                      ? Icons.visibility_outlined
-                      : Icons.table_chart_outlined,
-                  size: 14,
-                  color: colors.muted,
+    return Material(
+      color: selected ? colors.selection : Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          decoration: selected
+              ? BoxDecoration(border: Border.all(color: scheme.primary))
+              : null,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            children: [
+              Icon(
+                table.kind == TableKind.view
+                    ? Icons.visibility_outlined
+                    : Icons.table_chart_outlined,
+                size: 14,
+                color: colors.muted,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  table.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 13),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    table.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  countText,
-                  style: TextStyle(fontSize: 11, color: colors.muted),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                countText,
+                style: TextStyle(fontSize: 11, color: colors.muted),
+              ),
+            ],
           ),
         ),
       ),

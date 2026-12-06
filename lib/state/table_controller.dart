@@ -21,7 +21,8 @@ class TableController extends ChangeNotifier {
     _loadColumns();
   }
 
-  static const pageSizes = [50, 100, 250, 500, 1000];
+  static const pageSizes = [50, 100, 250, 500, 1000, 5000, 10000];
+  static const defaultPageSize = 10000;
 
   final DbSource source;
   final TableInfo table;
@@ -48,7 +49,7 @@ class TableController extends ChangeNotifier {
   SortSpec? _sort;
   SortSpec? get sort => _sort;
 
-  int _pageSize = 100;
+  int _pageSize = defaultPageSize;
   int get pageSize => _pageSize;
 
   int _pageIndex = 0;

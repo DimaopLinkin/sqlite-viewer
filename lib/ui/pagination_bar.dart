@@ -123,7 +123,7 @@ class _PaginationBarState extends State<PaginationBar> {
             },
             items: [
               for (final size in TableController.pageSizes)
-                DropdownMenuItem(value: size, child: Text('$size')),
+                DropdownMenuItem(value: size, child: Text(formatInt(size))),
             ],
           ),
         ],
