@@ -91,11 +91,12 @@ void main() {
 
     controller.toggleSort('a');
     await pumpEventQueue();
-    source.counts.single.complete(1234);
+    source.counts.single.complete(12345);
     await pumpEventQueue();
 
-    expect(controller.total, 1234);
-    expect(controller.pageCount, 13);
+    expect(controller.total, 12345);
+    expect(controller.pageSize, 10000);
+    expect(controller.pageCount, 2);
     expect(source.pages.last.sort, const SortSpec('a', SortDirection.asc));
     controller.dispose();
   });
